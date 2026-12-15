@@ -1,0 +1,30 @@
+ASSIGNMENT 09 - PROTOCOL FORMAT
+
+Transport: TCP, server port 5000. One connection is used for one file.
+
+Client request fields, in order:
+1. Filename: DataOutputStream.writeUTF(String)
+2. File size: DataOutputStream.writeLong(long)
+3. File content: exactly the announced number of bytes.
+
+Server response before file bytes:
+- READY: request accepted; client may send file bytes.
+- ERROR: request rejected, followed by a reason.
+
+Final server response:
+- SUCCESS: all bytes were received and saved.
+- ERROR: transfer or saving failed.
+
+Validation:
+- Empty files are rejected.
+- Maximum file size is 10 MB (10,485,760 bytes).
+- Filename permits letters, digits, dot, underscore and hyphen only.
+- Path traversal and path separators are rejected.
+- Existing files are not overwritten.
+- The server first writes to a temporary .part file. It moves the file to its final name only after complete reception.
+
+Transfer:
+- A fixed 4096-byte buffer is used.
+- Client and server display percentage and byte count.
+- Unexpected EOF causes the incomplete temporary file to be deleted.
+- Socket timeout and I/O errors are handled.

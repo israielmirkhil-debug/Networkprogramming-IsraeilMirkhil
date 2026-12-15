@@ -1,0 +1,25 @@
+ASSIGNMENT 09 - JAVA I/O CLASSES
+
+DataInputStream:
+Reads Java primitive values and UTF strings. The server uses readUTF() for the filename and readLong() for file size, then reads file bytes.
+
+DataOutputStream:
+Writes Java primitive values and UTF strings. The client uses writeUTF() and writeLong() to send metadata. The server sends READY, ERROR and SUCCESS responses.
+
+BufferedInputStream:
+Buffers incoming bytes in memory to reduce frequent low-level read operations. It is used for reading the selected file and socket input.
+
+BufferedOutputStream:
+Buffers outgoing bytes and writes them in batches. It is used for socket output and saving the received file.
+
+FileInputStream:
+Reads raw bytes from the file selected by the client.
+
+FileOutputStream:
+Writes received bytes into a temporary file on the server.
+
+Fixed-size buffer:
+A byte array of 4096 bytes transfers the file in blocks. The whole file is not loaded into memory.
+
+Try-with-resources:
+Automatically closes sockets and streams after use, including when an I/O exception occurs.
