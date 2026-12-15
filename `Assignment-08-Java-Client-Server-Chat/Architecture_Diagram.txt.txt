@@ -1,0 +1,40 @@
+# System Architecture Diagram
+
+## Java Client-Server Chat Application
+
+```text
+       CLIENT 1                    CLIENT 2
+    (Swing GUI)                  (Swing GUI)
+         |                            |
+         | TCP Connection             | TCP Connection
+         |                            |
+         +-------------+--------------+
+                       |
+                 CHAT SERVER
+                 (ServerSocket)
+                       |
+                Fixed Thread Pool
+                       |
+              +--------+--------+
+              |                 |
+         ClientHandler 1   ClientHandler 2
+              |                 |
+              +--------+--------+
+                       |
+              Thread-Safe User Registry
+                 (ConcurrentHashMap)
+                       |
+                Message Broadcast
+```
+
+## Main Components
+
+1. ChatServer: Accepts client connections.
+2. ClientHandler: Handles each connected client.
+3. ChatClientGUI: Provides the graphical interface.
+4. ServerSocket: Accepts TCP connections.
+5. Fixed Thread Pool: Manages client-handling tasks.
+6. ConcurrentHashMap: Stores connected users safely.
+
+## Communication
+Clients communicate with the server through persistent TCP connections.

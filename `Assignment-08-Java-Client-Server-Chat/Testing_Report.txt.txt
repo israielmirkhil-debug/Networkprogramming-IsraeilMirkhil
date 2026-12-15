@@ -1,0 +1,29 @@
+# Testing Report
+## Java Client-Server Chat Application
+
+### Test 1: Server Startup
+Expected Result: Server starts successfully on port 5000.
+
+### Test 2: Client Connection
+Expected Result: Client connects and receives LOGIN_OK.
+
+### Test 3: Multiple Clients
+Expected Result: Multiple clients connect to the server.
+
+### Test 4: Message Broadcasting
+Expected Result: Messages are delivered to all connected clients.
+
+### Test 5: Online Users
+Expected Result: Server returns the list of connected users.
+
+### Test 6: PING Command
+Expected Result: Server responds with PONG.
+
+### Test 7: Duplicate Username
+Expected Result: Server rejects a duplicate username.
+
+### Test 8: Client Disconnection
+Expected Result: Server detects the client disconnection and updates the user registry.
+
+### Conclusion
+The application implements TCP client-server communication, concurrent client handling, a graphical user interface, and basic error handling.

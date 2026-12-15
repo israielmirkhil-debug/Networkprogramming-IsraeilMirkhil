@@ -1,0 +1,32 @@
+# Protocol Specification
+## Java Client-Server Chat Application
+
+### 1. Overview
+This application uses TCP socket communication between clients and a central server. The communication follows a simple text-based protocol.
+
+### 2. Protocol Commands
+
+| Command | Description |
+|---|---|
+| LOGIN username | Registers a client with a username. |
+| MSG message | Sends a message to all connected users. |
+| USERS | Requests the list of online users. |
+| PING | Checks server connectivity. |
+| QUIT | Disconnects the client gracefully. |
+
+### 3. Server Responses
+
+- LOGIN_OK: Login successful.
+- ERROR: Indicates an invalid command or login problem.
+- MSG: Contains a broadcast message.
+- USERS: Contains the online user list.
+- PONG: Server response to PING.
+- BYE: Confirms client disconnection.
+
+### 4. Error Handling
+- Duplicate usernames are rejected.
+- Invalid commands receive an ERROR response.
+- Unexpected client disconnections are handled by the server.
+
+### 5. Connection
+The application uses TCP on port 5000.
