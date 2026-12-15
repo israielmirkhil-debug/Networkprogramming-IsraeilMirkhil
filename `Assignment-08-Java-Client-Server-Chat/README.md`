@@ -1,0 +1,39 @@
+# Assignment 08 - Java Client-Server Chat Application
+
+## Project Description
+This project is a Java-based Client-Server Chat Application developed using TCP Socket Programming.
+
+## Technologies Used
+- Java
+- TCP Socket Programming
+- ServerSocket
+- Multithreading
+- Fixed Thread Pool
+- ConcurrentHashMap
+- Java Swing GUI
+
+## Main Features
+- Multiple client connections
+- User login
+- Real-time message broadcasting
+- Online users list
+- PING/PONG communication
+- Duplicate username detection
+- Error handling
+- Client disconnection management
+
+## Project Files
+- ChatServer.java
+- ClientHandler.java
+- ChatClientGUI.java
+- Documentation
+- Screenshots
+
+## Port
+5000
+
+## Author
+Israeil Mirkhil
+
+## Course
+Network Programming
