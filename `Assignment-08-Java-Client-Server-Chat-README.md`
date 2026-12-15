@@ -1,0 +1,1 @@
+Java Client-Server Chat Application developed using Java TCP Socket Programming, Swing GUI, Multithreading, Fixed Thread Pool, and ConcurrentHashMap. Supports multiple clients, real-time message broadcasting, user login, online user lists, PING/PONG communication, and error handling.
